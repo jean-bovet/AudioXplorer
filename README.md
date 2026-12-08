@@ -72,7 +72,7 @@ Last built with Xcode 26 on macOS 26. The app's deployment target is macOS 12. O
 open AudioXplorer.xcodeproj
 ```
 
-To produce a signed and notarized DMG for distribution, see `scripts/release.sh` (requires a Developer ID Application certificate and a `notarytool` keychain profile).
+To produce a signed and notarized DMG for distribution, see `scripts/release.sh` (requires a Developer ID Application certificate and the `ASC_NOTARY` `notarytool` keychain profile, made once by `notary-setup` from an App Store Connect API key; see `RELEASING.md`).
 
 ## License
 

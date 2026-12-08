@@ -10,10 +10,10 @@ set -euo pipefail
 #   - A notarytool keychain profile (one-time setup below)
 #
 # One-time notarytool setup (stores credentials in the keychain):
-#   xcrun notarytool store-credentials AX_NOTARY \
-#       --apple-id you@example.com \
-#       --team-id YOURTEAMID \
-#       --password <app-specific-password>
+#   notary-setup     # creates the ASC_NOTARY profile from the App Store Connect API key
+# or by hand, with an App Store Connect API key:
+#   xcrun notarytool store-credentials ASC_NOTARY \
+#       --key AuthKey_XXXXXXXXXX.p8 --key-id XXXXXXXXXX --issuer <issuer-uuid>
 #
 # Usage:
 #   ./scripts/release.sh                    # build + sign + notarize
@@ -31,7 +31,14 @@ APP_PATH="$RELEASE_DIR/$APP_NAME.app"
 DIST_DIR="$PROJECT_DIR/dist"
 
 SIGN_IDENTITY="${SIGN_IDENTITY:-Developer ID Application}"
-NOTARY_PROFILE="${NOTARY_PROFILE:-AX_NOTARY}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-ASC_NOTARY}"
+
+if [[ "${SKIP_NOTARIZE:-0}" != "1" ]]; then
+    xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" > /dev/null 2>&1 || {
+        echo "error: notary profile $NOTARY_PROFILE missing or rejected: run notary-setup" >&2
+        exit 1
+    }
+fi
 
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PROJECT_DIR/Info.plist")
 DMG_NAME="$APP_NAME-$VERSION.dmg"

@@ -14,7 +14,7 @@ When making changes here, **do not commit any private or sensitive information**
 
 - Personal email addresses, real names of third parties, or contact details
 - Apple Developer Team IDs, signing identities, or full provisioning details
-- Notarization / app-specific passwords or any other credentials
+- Notarization credentials (App Store Connect API keys, key IDs, issuer IDs) or any other credentials
 - Sparkle EdDSA private keys (the public key in `Info.plist` is fine — it is meant to be public)
 - Absolute paths from a developer's machine (`/Users/<name>/...`)
 - Internal URLs, hostnames, or tokens
